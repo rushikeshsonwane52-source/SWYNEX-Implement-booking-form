@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data notes - Practice Booking Desk</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="notes">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">Practice Booking Desk</a>
+  <nav aria-label="Main">
+    <a href="index.html">Services</a>
+    <a href="booking.html">Book a service</a>
+    <a href="notes.html" aria-current="page">Data notes</a>
+  </nav>
+</header>
+<main id="main" class="prose">
+  <h1>Data notes</h1>
+  <p class="lede">How the service pages read the supplied practice file, and what they do when a record looks wrong.</p>
+
+  <h2>Fields</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Field table, scrolls sideways on small screens">
+    <table>
+      <thead><tr><th scope="col">Field</th><th scope="col">Unit or format</th><th scope="col">Rule used by the pages</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>service_id</code></th><td>Text, for example SERVICE-0001</td><td>Required, pattern <code>SERVICE-0000</code>, unique</td></tr>
+        <tr><th scope="row"><code>name</code></th><td>Text</td><td>Required. Names can repeat (Sample A, B, C), so the ID identifies a service</td></tr>
+        <tr><th scope="row"><code>duration_min</code></th><td>Minutes</td><td>Required, whole number from 1 to 480</td></tr>
+        <tr><th scope="row"><code>price</code></th><td>Number as supplied; currency not stated</td><td>Required, 0 or more</td></tr>
+        <tr><th scope="row"><code>available_slot</code></th><td>HH:MM, 24-hour</td><td>Required, 00:00 to 23:59</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Booking form rules</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Booking form rules, scrolls sideways on small screens">
+    <table>
+      <thead><tr><th scope="col">Field</th><th scope="col">Required</th><th scope="col">Rule</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Service</th><td>Yes</td><td>Must be a valid service from the data file. Start time, duration and price come from it.</td></tr>
+        <tr><th scope="row">Booking date</th><td>Yes</td><td>A real date, today up to 90 days ahead. Today is refused if the slot has already started.</td></tr>
+        <tr><th scope="row">Full name</th><td>Yes</td><td>2 to 60 characters: letters, spaces, hyphens, apostrophes, dots.</td></tr>
+        <tr><th scope="row">Email address</th><td>Yes</td><td>Form name@example.com.</td></tr>
+        <tr><th scope="row">Phone number</th><td>No</td><td>If given, 10 to 15 digits; + - ( ) and spaces allowed.</td></tr>
+        <tr><th scope="row">Notes</th><td>No</td><td>200 characters or fewer.</td></tr>
+        <tr><th scope="row">Confirmation box</th><td>Yes</td><td>Must be ticked.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Every error says what is wrong and how to fix it. All mistakes are listed together at the top, and each one links to its field.</p>
+
+  <h2>What happens to bad records</h2>
+  <ul>
+    <li>A record that breaks a rule is not shown as a service.</li>
+    <li>It is listed under "need review" on the Services page with the reason.</li>
+    <li>Missing values are never replaced with a default such as 0 or an empty time.</li>
+  </ul>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>The data dictionary does not name a currency, so prices are shown as plain numbers.</li>
+    <li>The booking form only shows a summary on screen. Nothing is stored or sent, and there is no real availability check.</li>
+  </ul>
+</main>
+<footer class="site-footer"><p id="data-source">Data source: loading.</p></footer>
+<script src="js/csv.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/data-fallback.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a service - Practice Booking Desk</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="booking">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">Practice Booking Desk</a>
+  <nav aria-label="Main">
+    <a href="index.html">Services</a>
+    <a href="booking.html" aria-current="page">Book a service</a>
+    <a href="notes.html">Data notes</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <h1 id="page-title" tabindex="-1">Book a service</h1>
+  <p class="lede">This is a practice booking form. Use made-up details only. Nothing you type is saved or sent anywhere.</p>
+  <p id="booking-status" class="notice" role="status" hidden></p>
+
+  <div id="error-summary" class="error-summary" tabindex="-1" role="alert" hidden>
+    <h2 id="error-summary-title"></h2>
+    <ul id="error-list"></ul>
+  </div>
+
+  <form id="booking-form" novalidate>
+    <fieldset id="form-fields" class="form-fields">
+      <legend class="sr-only">Booking details</legend>
+    <div class="form-field" data-field="service">
+      <label for="f-service">Service <span class="req">(required)</span></label>
+      <p class="hint" id="h-service">Names repeat, so check the ID. Start time, duration and price come from the service.</p>
+      <select id="f-service" name="service" aria-describedby="h-service e-service" aria-required="true"><option value="">Choose a service</option></select>
+      <p class="field-error" id="e-service" hidden></p>
+    </div>
+    <dl id="service-summary" class="service-summary" aria-live="polite" hidden>
+      <div><dt>Start time</dt><dd id="s-slot" class="slot"></dd></div>
+      <div><dt>Duration</dt><dd id="s-duration"></dd></div>
+      <div><dt>Price</dt><dd id="s-price"></dd></div>
+    </dl>
+    <div class="form-field" data-field="date">
+      <label for="f-date">Booking date <span class="req">(required)</span></label>
+      <p class="hint" id="h-date">Choose a date from today up to 90 days ahead.</p>
+      <input id="f-date" name="date" type="date" aria-describedby="h-date e-date" aria-required="true">
+      <p class="field-error" id="e-date" hidden></p>
+    </div>
+    <div class="form-field" data-field="name">
+      <label for="f-name">Full name <span class="req">(required)</span></label>
+      <p class="hint" id="h-name">2 to 60 characters: letters, spaces, hyphens, apostrophes and dots.</p>
+      <input id="f-name" name="name" type="text" autocomplete="name" aria-describedby="h-name e-name" aria-required="true">
+      <p class="field-error" id="e-name" hidden></p>
+    </div>
+    <div class="form-field" data-field="email">
+      <label for="f-email">Email address <span class="req">(required)</span></label>
+      <p class="hint" id="h-email">For example: name@example.com.</p>
+      <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="h-email e-email" aria-required="true">
+      <p class="field-error" id="e-email" hidden></p>
+    </div>
+    <div class="form-field" data-field="phone">
+      <label for="f-phone">Phone number <span class="req">(optional)</span></label>
+      <p class="hint" id="h-phone">10 to 15 digits. You can use + - and spaces. Leave empty if you prefer.</p>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="h-phone e-phone">
+      <p class="field-error" id="e-phone" hidden></p>
+    </div>
+    <div class="form-field" data-field="notes">
+      <label for="f-notes">Notes <span class="req">(optional)</span></label>
+      <p class="hint" id="h-notes">Up to 200 characters.</p>
+      <textarea id="f-notes" name="notes" rows="3" aria-describedby="h-notes c-notes e-notes"></textarea><p class="counter" id="c-notes" aria-live="off">0 of 200 characters</p>
+      <p class="field-error" id="e-notes" hidden></p>
+    </div>
+    <div class="form-field check" data-field="consent">
+      <div class="check-row">
+        <input id="f-consent" name="consent" type="checkbox" aria-describedby="e-consent" aria-required="true">
+        <label for="f-consent">I understand this is a practice booking and nothing is saved or sent. <span class="req">(required)</span></label>
+      </div>
+      <p class="field-error" id="e-consent" hidden></p>
+    </div>
+    <button type="submit" class="btn btn-primary">Check and book</button>
+    </fieldset>
+  </form>
+
+  <section id="confirmation" class="confirmation" aria-labelledby="conf-title" tabindex="-1" hidden>
+    <h2 id="conf-title">Practice booking ready</h2>
+    <p class="notice notice-ok">Reference <strong id="conf-ref"></strong>. This is a practice booking. Nothing was saved or sent.</p>
+    <dl id="conf-list" class="detail-list"></dl>
+    <button type="button" id="again" class="btn">Make another booking</button>
+  </section>
+</main>
+<footer class="site-footer"><p id="data-source">Data source: loading.</p></footer>
+<script src="js/csv.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/data-fallback.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
